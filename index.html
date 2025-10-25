@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY To-Do List 📝</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Categories 🌟</h2>
+            <div class="category-input">
+                <input type="text" id="categoryInput" placeholder="Add category...">
+                <button onclick="addCategory()">Add</button>
+            </div>
+            <div class="category-scroll">
+                <ul id="categoryList"></ul>
+            </div>
+            <ul id="completedCategoryList" class="completed-category"></ul>
+        </aside>
+        <main class="main-content">
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Add a new task...">
+                <button onclick="addTask()">Add 🎯</button>
+            </div>
+            <ul id="activeTaskList" class="task-container"></ul>
+            <ul id="completedTaskList" class="completed-tasks"></ul>
+        </main>
+    </div>
+
+    <div id="undoNotification" class="notification hidden">
+        <span>Task deleted!</span>
+        <button onclick="undoDelete()">Undo</button>
+        <button onclick="hideUndo()" class="close">✕</button>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <p id="modalMessage" class="hidden"></p>
+            <input id="modalInput" class="hidden" placeholder="">
+            <div class="modal-buttons">
+                <button id="modalConfirm" onclick=""></button>
+                <button id="modalCancel" onclick="closeModal()">Cancel ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

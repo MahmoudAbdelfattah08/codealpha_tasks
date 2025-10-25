@@ -1,0 +1,334 @@
+:root {
+    --primary-color: #2196F3;
+    --primary-hover: #1976D2;
+    --success-color: #4CAF50;
+    --success-hover: #45a049;
+    --danger-color: #ff4444;
+    --danger-hover: #cc3333;
+    --bg-color: #f5f5f5;
+    --sidebar-bg: #e0e0e0;
+    --item-bg: #bdbdbd;
+    --text-color: #616161;
+    --border-color: #e0e0e0;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --modal-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    animation: bgPulse 10s infinite alternate;
+}
+
+@keyframes bgPulse {
+    0%, 100% { background: var(--bg-color); }
+    50% { background: #f0f8ff; }
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    margin: 0 0 20px;
+}
+
+.category-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.category-input input, .task-input input {
+    padding: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: white;
+    flex: 1;
+}
+
+.category-input button, .task-input button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.category-input button:hover, .task-input button:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+.category-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+#categoryList, #completedCategoryList, #activeTaskList, #completedTaskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#categoryList li, #completedCategoryList li {
+    padding: 10px 15px;
+    margin: 5px 0;
+    border-radius: 5px;
+    background: var(--item-bg);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+#categoryList li:hover, #completedCategoryList li:hover {
+    background: var(--success-color);
+    color: white;
+}
+
+#categoryList li.selected, #completedCategoryList li.selected {
+    background: var(--success-color);
+    color: white;
+}
+
+#categoryList li .edit-btn, #categoryList li .delete-btn {
+    display: none;
+    cursor: pointer;
+}
+
+#categoryList li:hover .edit-btn, #categoryList li:hover .delete-btn {
+    display: inline;
+}
+
+#categoryList li .edit-btn { color: var(--primary-color); }
+#categoryList li .delete-btn { color: var(--danger-color); }
+
+.completed-category, #completedTaskList {
+    position: sticky;
+    bottom: 20px;
+    background: var(--sidebar-bg);
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.task-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-input input {
+    padding: 10px;
+    font-size: 14px;
+}
+
+.task-input input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+#activeTaskList {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: var(--sidebar-bg);
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    justify-content: space-between;
+}
+
+.task-item.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-item:hover {
+    background: #d3d3d3;
+}
+
+.task-item input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.task-item span {
+    flex: 1;
+    word-break: break-word;
+    cursor: pointer;
+}
+
+.task-item .delete {
+    color: var(--text-color);
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 3px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.task-item .delete:hover {
+    color: var(--danger-color);
+    background: #ffe6e6;
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.hidden { display: none; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.notification .close {
+    margin-left: auto;
+    background: none;
+    font-size: 18px;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--modal-shadow);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin: 0 0 15px;
+    color: var(--text-color);
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    margin: 15px 0;
+    box-sizing: border-box;
+}
+
+.modal-content input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.modal-buttons button:not(.delete-btn) {
+    background: var(--success-color);
+    color: white;
+}
+
+.modal-buttons button:not(.delete-btn):hover {
+    background: var(--success-hover);
+    transform: scale(1.05);
+}
+
+.modal-buttons .delete-btn {
+    background: var(--danger-color);
+    color: white;
+}
+
+.modal-buttons .delete-btn:hover {
+    background: var(--danger-hover);
+    transform: scale(1.05);
+}
+
+.hidden { display: none; }
